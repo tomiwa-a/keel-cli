@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import { Command } from 'commander';
-import { logger } from '@keel/core';
+import { logger, getKeelConfig, readPolicyMarkdown, parsePolicy } from '@keel/core';
 
 const program = new Command();
 
@@ -21,10 +21,39 @@ program
 program
   .command('compile')
   .description('Compile policy.md to policy.lock.yaml')
-  .action(() => {
+  .action(async () => {
     logger.info('Compiling policy configuration...');
-    console.log('Placeholder for keel compile: Compiling policy.md -> policy.lock.yaml...');
-    logger.success('Policy compilation successful.');
+    try {
+      const config = getKeelConfig();
+      logger.info(`Loading policy from: ${config.policyPath}`);
+      const markdown = await readPolicyMarkdown(config);
+
+      const { rules, diagnostics } = parsePolicy(markdown);
+
+      if (diagnostics.length > 0) {
+        let hasErrors = false;
+        for (const diag of diagnostics) {
+          const formatted = `[Line ${diag.line}, Col ${diag.column}] ${diag.message}`;
+          if (diag.severity === 'error') {
+            hasErrors = true;
+            logger.error(formatted);
+          } else {
+            logger.warn(formatted);
+          }
+        }
+
+        if (hasErrors) {
+          logger.error('Policy compilation failed.');
+          process.exit(1);
+        }
+      }
+
+      logger.success(`Policy parsed successfully. Found ${rules.length} valid rules.`);
+      logger.info('Note: Lockfile compilation is in stub mode for Phase 2.');
+    } catch (err: any) {
+      logger.error('Failed to compile policy.', err);
+      process.exit(1);
+    }
   });
 
 program

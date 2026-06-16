@@ -4,5 +4,9 @@
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
-  "types": "./src/index.ts"
+  "types": "./src/index.ts",
+  "dependencies": {
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.4"
+  }
 }
