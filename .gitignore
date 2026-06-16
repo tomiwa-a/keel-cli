@@ -19,3 +19,7 @@ packages/core/src/sandbox/
 tmp/
 dist/
 build/
+
+# Local environment variables
+.env
+
