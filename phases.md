@@ -42,11 +42,11 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 5: AST Parser & TypeScript Import Analyzer
-- [ ] **5.1 AST Parser Integration**: Configure and integrate a JS/TS parsing module (such as `@babel/parser`, `oxc`, or `typescript` Compiler API).
-- [ ] **5.2 Import/Require Extractor**: Write static analysis code that inspects ASTs to locate ES import statements, dynamic `import()` calls, and CommonJS `require()` statements.
-- [ ] **5.3 Path Resolver**: Implement a resolver that maps import paths (including relative paths and custom `tsconfig` paths like `@/*`) to physical file locations on disk.
-- [ ] **5.4 Scoped Dependency Graph Builder**: Build a module that extracts the import dependencies of only the files changed within a specific commit range or PR.
-- [ ] **5.5 Resolver Unit Testing**: Test import extraction against standard code layouts, alias setups, and nested monorepo dependencies.
+- [x] **5.1 AST Parser Integration**: Configure and integrate a JS/TS parsing module (such as `@babel/parser`, `oxc`, or `typescript` Compiler API).
+- [x] **5.2 Import/Require Extractor**: Write static analysis code that inspects ASTs to locate ES import statements, dynamic `import()` calls, and CommonJS `require()` statements.
+- [x] **5.3 Path Resolver**: Implement a resolver that maps import paths (including relative paths and custom `tsconfig` paths like `@/*`) to physical file locations on disk.
+- [x] **5.4 Scoped Dependency Graph Builder**: Build a module that extracts the import dependencies of only the files changed within a specific commit range or PR.
+- [x] **5.5 Resolver Unit Testing**: Test import extraction against standard code layouts, alias setups, and nested monorepo dependencies.
 
 ---
 
