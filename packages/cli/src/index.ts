@@ -2,12 +2,18 @@
 import { Command } from 'commander';
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse } from 'yaml';
 import {
   logger,
   getKeelConfig,
   readPolicyMarkdown,
+  readPolicyLock,
   parsePolicy,
   compileRulesToLockfile,
+  checkPolicy,
+  getChangedFiles,
+  getBranchName,
+  getLastCommit,
 } from '@keel/core';
 
 const program = new Command();
@@ -156,10 +162,70 @@ program
 program
   .command('check')
   .description('Run deterministic PR/local check against lockfile policy')
-  .action(() => {
+  .option('--title <title>', 'Override PR/Commit title to check')
+  .option('--body <body>', 'Override PR/Commit body/description to check')
+  .option('--branch <branch>', 'Override branch name to check')
+  .action(async (options) => {
     logger.info('Running architectural guardrail check...');
-    console.log('Placeholder for keel check: Evaluating workspace boundaries...');
-    logger.success('All checks passed.');
+    try {
+      const config = getKeelConfig();
+      logger.info(`Loading compiled policy: ${config.lockfilePath}`);
+      const lockfileText = await readPolicyLock(config);
+      const lockfile = parse(lockfileText);
+      const rules = lockfile.rules || [];
+
+      logger.info('Querying Git for workspace metadata...');
+      const changedFiles = getChangedFiles();
+      const gitBranch = getBranchName();
+      const gitCommit = getLastCommit();
+
+      const metadata = {
+        title: options.title || gitCommit.title,
+        body: options.body || gitCommit.body,
+        branchName: options.branch || gitBranch,
+        changedFiles,
+      };
+
+      logger.info(`Branch: ${metadata.branchName}`);
+      logger.info(`Title:  "${metadata.title}"`);
+      logger.info(`Files:  ${metadata.changedFiles.length} file(s) modified`);
+
+      if (metadata.changedFiles.length > 0) {
+        logger.debug(`Modified files:\n${metadata.changedFiles.map((f) => `  - ${f}`).join('\n')}`);
+      }
+
+      const { violations } = checkPolicy(metadata, rules);
+
+      if (violations.length === 0) {
+        logger.success('All architectural guardrails passed.');
+        return;
+      }
+
+      let hasBlockers = false;
+      for (const violation of violations) {
+        const fileInfo = violation.file ? ` (File: ${violation.file})` : '';
+        const formatted = `[${violation.ruleName}] ${violation.message}${fileInfo}`;
+
+        if (violation.severity === 'blocker') {
+          hasBlockers = true;
+          logger.error(`BLOCKER: ${formatted}`);
+        } else if (violation.severity === 'warning') {
+          logger.warn(`WARNING: ${formatted}`);
+        } else {
+          logger.info(`INFO: ${formatted}`);
+        }
+      }
+
+      if (hasBlockers) {
+        logger.error('Keel check failed: Architectural blockers detected.');
+        process.exit(1);
+      } else {
+        logger.success('All blocker guardrails passed (warnings/info checks completed).');
+      }
+    } catch (err: any) {
+      logger.error('Failed to run architectural checks.', err);
+      process.exit(1);
+    }
   });
 
 program.parse(process.argv);
