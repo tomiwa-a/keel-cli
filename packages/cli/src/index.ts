@@ -14,6 +14,9 @@ import {
   getChangedFiles,
   getBranchName,
   getLastCommit,
+  verifySignature,
+  parsePullRequestWebhook,
+  fetchPrChangedFiles,
 } from '@keel/core';
 
 const program = new Command();
@@ -226,6 +229,132 @@ program
       logger.error('Failed to run architectural checks.', err);
       process.exit(1);
     }
+  });
+
+program
+  .command('server')
+  .description('Start the GitHub App webhook ingestion HTTP server')
+  .option('--port <port>', 'Port to listen on', '3000')
+  .option('--host <host>', 'Host to bind to', '0.0.0.0')
+  .action(async (options) => {
+    const port = parseInt(options.port, 10);
+    const host = options.host;
+
+    logger.info(`Starting Keel Webhook Server on http://${host}:${port}...`);
+    logger.info('Press Ctrl+C to terminate.');
+
+    const secret = process.env.GITHUB_APP_WEBHOOK_SECRET;
+    const token = process.env.GITHUB_TOKEN;
+
+    if (!secret) {
+      logger.warn(
+        'GITHUB_APP_WEBHOOK_SECRET environment variable is not defined. Webhook signature checking is disabled.',
+      );
+    }
+
+    Bun.serve({
+      port,
+      hostname: host,
+      async fetch(req) {
+        const url = new URL(req.url);
+
+        // Simple health check
+        if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/health')) {
+          return Response.json({ status: 'ok', service: 'keel-webhook-server' });
+        }
+
+        if (req.method === 'POST' && url.pathname === '/webhook') {
+          try {
+            const rawBody = await req.text();
+
+            // Signature verification
+            if (secret) {
+              const signatureHeader = req.headers.get('x-hub-signature-256');
+              if (!verifySignature(rawBody, signatureHeader, secret)) {
+                logger.error('Unauthorized webhook request: Invalid signature.');
+                return new Response('Unauthorized: Invalid signature', { status: 401 });
+              }
+            }
+
+            const event = req.headers.get('x-github-event');
+            if (event !== 'pull_request') {
+              logger.info(`Ignored GitHub event: ${event}`);
+              return Response.json({ status: 'ignored', reason: 'Not a pull_request event' });
+            }
+
+            const payload = JSON.parse(rawBody);
+            const metadata = parsePullRequestWebhook(payload);
+
+            if (!metadata) {
+              logger.error('Failed to parse webhook payload metadata.');
+              return new Response('Bad Request: Invalid payload metadata', { status: 400 });
+            }
+
+            logger.info(
+              `Received pull request webhook event: [${metadata.action}] PR #${metadata.number} (${metadata.owner}/${metadata.repo})`,
+            );
+
+            // Only run checks for opened, synchronize (push to branch), or reopened events
+            const relevantActions = ['opened', 'synchronize', 'reopened'];
+            if (!relevantActions.includes(metadata.action)) {
+              logger.info(`Ignored pull request action: ${metadata.action}`);
+              return Response.json({
+                status: 'ignored',
+                reason: `Pull request action '${metadata.action}' is not analyzed`,
+              });
+            }
+
+            logger.info(`Fetching changed files for PR #${metadata.number} using GitHub API...`);
+            const changedFiles = await fetchPrChangedFiles(
+              metadata.owner,
+              metadata.repo,
+              metadata.number,
+              token,
+            );
+            logger.info(`Fetched ${changedFiles.length} changed file(s).`);
+
+            const keelConfig = getKeelConfig();
+            logger.info(`Loading policy lockfile: ${keelConfig.lockfilePath}`);
+            const lockfileText = await readPolicyLock(keelConfig);
+            const lockfile = parse(lockfileText);
+            const rules = lockfile.rules || [];
+
+            const prContext = {
+              title: metadata.title,
+              body: metadata.body,
+              branchName: metadata.branchName,
+              changedFiles,
+            };
+
+            logger.info(`Evaluating ${rules.length} policy rules...`);
+            const { violations } = await checkPolicy(prContext, rules);
+
+            if (violations.length === 0) {
+              logger.success('All architectural guardrails passed.');
+            } else {
+              for (const violation of violations) {
+                const fileInfo = violation.file ? ` (File: ${violation.file})` : '';
+                const formatted = `[${violation.ruleName}] ${violation.message}${fileInfo}`;
+                if (violation.severity === 'blocker') {
+                  logger.error(`BLOCKER: ${formatted}`);
+                } else if (violation.severity === 'warning') {
+                  logger.warn(`WARNING: ${formatted}`);
+                } else {
+                  logger.info(`INFO: ${formatted}`);
+                }
+              }
+            }
+
+            return Response.json({ status: 'completed', violations });
+          } catch (err: any) {
+            logger.error('Error handling webhook payload:', err);
+            return new Response(`Internal Server Error: ${err.message}`, { status: 500 });
+          }
+        }
+
+        return new Response('Not Found', { status: 404 });
+      },
+    });
   });
 
 program.parse(process.argv);

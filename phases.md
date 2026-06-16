@@ -61,11 +61,12 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 7: GitHub PR Webhook & Ingestion Layer
-- [ ] **7.1 Webhook HTTP Server Scaffold**: Set up an Express/Fastify server or serverless endpoint to receive incoming payloads from the GitHub App.
-- [ ] **7.2 Webhook Signature Verification**: Implement secure HMAC-SHA256 signature verification matching secret configurations in the GitHub App registration.
-- [ ] **7.3 Ingestion Parsing Logic**: Extract changed files list, diff contents, PR title, body description, and branch info from incoming `pull_request` webhook payloads.
-- [ ] **7.4 Fallback Diff Fetcher**: Write an Octokit API fetcher to retrieve full PR diffs for larger pull requests that exceed standard webhook payload size limits.
-- [ ] **7.5 Webhook Payload Simulation Tests**: Create a suite of tests simulating standard GitHub PR events to verify correct extraction of metadata.
+- [x] **7.1 Webhook HTTP Server Scaffold**: Set up an Express/Fastify server or serverless endpoint to receive incoming payloads from the GitHub App.
+- [x] **7.2 Webhook Signature Verification**: Implement secure HMAC-SHA256 signature verification matching secret configurations in the GitHub App registration.
+- [x] **7.3 Ingestion Parsing Logic**: Extract changed files list, diff contents, PR title, body description, and branch info from incoming `pull_request` webhook payloads.
+- [x] **7.4 Fallback Diff Fetcher**: Write an Octokit API fetcher to retrieve full PR diffs for larger pull requests that exceed standard webhook payload size limits.
+- [x] **7.5 Webhook Payload Simulation Tests**: Create a suite of tests simulating standard GitHub PR events to verify correct extraction of metadata.
+
 
 ---
 
