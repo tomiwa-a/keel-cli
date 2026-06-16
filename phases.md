@@ -24,11 +24,11 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 3: Deterministic Policy Compiler
-- [ ] **3.1 Lockfile Schema Design**: Specify the YAML/JSON schema for `.keel/policy.lock.yaml` mapping out compiled rules, identifiers, and compiler metadata.
-- [ ] **3.2 AST-to-Lockfile Compiler Engine**: Write the translation logic that maps the human-written Markdown AST to the deterministic lockfile objects.
-- [ ] **3.3 Rule ID Generation & Path Normalization**: Implement deterministic rule ID hashes (e.g., sha256 of rule content) and clean path/glob normalizations.
-- [ ] **3.4 `keel compile` CLI Command**: Implement the CLI subcommand to read `.keel/policy.md`, run the compiler, and output `.keel/policy.lock.yaml`.
-- [ ] **3.5 Compiler Determinism Testing**: Add verification tests ensuring compilation yields identical outputs for identical policy files, invariant of the running platform.
+- [x] **3.1 Lockfile Schema Design**: Specify the YAML/JSON schema for `.keel/policy.lock.yaml` mapping out compiled rules, identifiers, and compiler metadata.
+- [x] **3.2 AST-to-Lockfile Compiler Engine**: Write the translation logic that maps the human-written Markdown AST to the deterministic lockfile objects.
+- [x] **3.3 Rule ID Generation & Path Normalization**: Implement deterministic rule ID hashes (e.g., sha256 of rule content) and clean path/glob normalizations.
+- [x] **3.4 `keel compile` CLI Command**: Implement the CLI subcommand to read `.keel/policy.md`, run the compiler, and output `.keel/policy.lock.yaml`.
+- [x] **3.5 Compiler Determinism Testing**: Add verification tests ensuring compilation yields identical outputs for identical policy files, invariant of the running platform.
 
 ---
 
