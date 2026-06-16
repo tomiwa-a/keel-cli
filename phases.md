@@ -33,11 +33,11 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 4: Path & PR Metadata Rule Engines
-- [ ] **4.1 Glob Path Matching Utility**: Implement glob pattern matching rules (e.g., using `picomatch` or similar) to check file extensions and directories.
-- [ ] **4.2 PR Metadata Engine**: Create the engine to validate PR titles, body contents, branch names, and metadata against regex/text rules (e.g., checking for linked issue IDs).
-- [ ] **4.3 Standardized Check Outputs**: Design a uniform structure for rule violations (`RuleViolation`) containing severity, message, rule ID, and target file.
-- [ ] **4.4 Engine Orchestrator**: Write the run-loop that reads compiled rules from the lockfile and evaluates them against mock PR files and metadata inputs.
-- [ ] **4.5 Rule Evaluation Testing**: Author integration tests testing multiple edge cases for both path allowed/forbidden scenarios and PR title validations.
+- [x] **4.1 Glob Path Matching Utility**: Implement glob pattern matching rules (e.g., using `picomatch` or similar) to check file extensions and directories.
+- [x] **4.2 PR Metadata Engine**: Create the engine to validate PR titles, body contents, branch names, and metadata against regex/text rules (e.g., checking for linked issue IDs).
+- [x] **4.3 Standardized Check Outputs**: Design a uniform structure for rule violations (`RuleViolation`) containing severity, message, rule ID, and target file.
+- [x] **4.4 Engine Orchestrator**: Write the run-loop that reads compiled rules from the lockfile and evaluates them against mock PR files and metadata inputs.
+- [x] **4.5 Rule Evaluation Testing**: Author integration tests testing multiple edge cases for both path allowed/forbidden scenarios and PR title validations.
 
 ---
 
