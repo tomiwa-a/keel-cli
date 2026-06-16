@@ -128,7 +128,7 @@ describe('Checking Engine - pr-metadata rule', () => {
 });
 
 describe('Checking Engine - Orchestrator', () => {
-  it('should evaluate multiple active rules and aggregate all violations', () => {
+  it('should evaluate multiple active rules and aggregate all violations', async () => {
     const rules: Rule[] = [
       {
         name: 'PR must reference a task',
@@ -157,7 +157,7 @@ describe('Checking Engine - Orchestrator', () => {
       ],
     };
 
-    const { violations } = checkPolicy(metadata, rules);
+    const { violations } = await checkPolicy(metadata, rules);
     expect(violations).toHaveLength(2);
 
     // One blocker for missing task-id, one warning for unauthorized file change

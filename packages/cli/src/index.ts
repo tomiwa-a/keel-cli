@@ -194,7 +194,7 @@ program
         logger.debug(`Modified files:\n${metadata.changedFiles.map((f) => `  - ${f}`).join('\n')}`);
       }
 
-      const { violations } = checkPolicy(metadata, rules);
+      const { violations } = await checkPolicy(metadata, rules);
 
       if (violations.length === 0) {
         logger.success('All architectural guardrails passed.');

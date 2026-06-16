@@ -51,11 +51,12 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 6: Import Boundary & Required File Engines
-- [ ] **6.1 Import Boundary Validation Logic**: Write the rule evaluator that intersects the scoped dependency graph with forbidden imports declared in the policy.
-- [ ] **6.2 Required File Checker**: Implement logic verifying that changes matching path rules are accompanied by changes to other specified patterns (e.g., adding `billing.ts` requires updating `billing.test.ts`).
-- [ ] **6.3 Severity Handler & Aggregator**: Build the logic that maps import boundary/required file failures to blocker status, warnings, or info states.
-- [ ] **6.4 `keel check` CLI Command**: Integrate all rule engines (Path, Metadata, Imports, Required Files) under a local execution command `keel check`.
-- [ ] **6.5 Rule Violation Integration Tests**: Create end-to-end integration tests using a local mock repository containing intentionally invalid import patterns.
+- [x] **6.1 Import Boundary Validation Logic**: Write the rule evaluator that intersects the scoped dependency graph with forbidden imports declared in the policy.
+- [x] **6.2 Required File Checker**: Implement logic verifying that changes matching path rules are accompanied by changes to other specified patterns (e.g., adding `billing.ts` requires updating `billing.test.ts`).
+- [x] **6.3 Severity Handler & Aggregator**: Build the logic that maps import boundary/required file failures to blocker status, warnings, or info states.
+- [x] **6.4 `keel check` CLI Command**: Integrate all rule engines (Path, Metadata, Imports, Required Files) under a local execution command `keel check`.
+- [x] **6.5 Rule Violation Integration Tests**: Create end-to-end integration tests using a local mock repository containing intentionally invalid import patterns.
+
 
 ---
 
