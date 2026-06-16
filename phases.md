@@ -15,11 +15,11 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 2: Policy Markdown Parser
-- [ ] **2.1 Markdown Policy Schema Definition**: Define the grammar and structural rules for `.keel/policy.md` (e.g. Rule blocks, Type, Severity, From, Forbidden, Message headers).
-- [ ] **2.2 AST Parser Implementation**: Write a parser utilizing `unified` or `remark` to extract rule definitions from the Markdown AST.
-- [ ] **2.3 Policy Schema Validation**: Implement validation logic to verify rule fields (e.g., checking if severity is one of `blocker`, `warning`, `info`, and rule types are valid).
-- [ ] **2.4 CLI Error & Warnings Reporter**: Format parsing/validation errors with specific line numbers and rule highlights to show exactly where the policy contains syntax errors.
-- [ ] **2.5 Parser Unit Testing**: Add unit tests for successful parsing of complete policies as well as graceful handling of malformed markdown.
+- [x] **2.1 Markdown Policy Schema Definition**: Define the grammar and structural rules for `.keel/policy.md` (e.g. Rule blocks, Type, Severity, From, Forbidden, Message headers).
+- [x] **2.2 AST Parser Implementation**: Write a parser utilizing `unified` or `remark` to extract rule definitions from the Markdown AST.
+- [x] **2.3 Policy Schema Validation**: Implement validation logic to verify rule fields (e.g., checking if severity is one of `blocker`, `warning`, `info`, and rule types are valid).
+- [x] **2.4 CLI Error & Warnings Reporter**: Format parsing/validation errors with specific line numbers and rule highlights to show exactly where the policy contains syntax errors.
+- [x] **2.5 Parser Unit Testing**: Add unit tests for successful parsing of complete policies as well as graceful handling of malformed markdown.
 
 ---
 

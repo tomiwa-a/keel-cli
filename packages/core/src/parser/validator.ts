@@ -18,7 +18,7 @@ export function validateRules(parseResult: ParseResult): ParseResult {
     let isValid = true;
     const ruleLine = rule.lineStart;
 
-    // 1. Validate Rule Name
+    // Validate Rule Name
     if (!rule.name) {
       diagnostics.push({
         message: 'Rule must have a non-empty name.',
@@ -29,7 +29,7 @@ export function validateRules(parseResult: ParseResult): ParseResult {
       isValid = false;
     }
 
-    // 2. Validate Type
+    // Validate Type
     if (!rule.type) {
       diagnostics.push({
         message: `Rule "${rule.name}" is missing a "Type" configuration.`,
@@ -48,7 +48,7 @@ export function validateRules(parseResult: ParseResult): ParseResult {
       isValid = false;
     }
 
-    // 3. Validate Severity
+    // Validate Severity
     if (!rule.severity) {
       diagnostics.push({
         message: `Rule "${rule.name}" is missing a "Severity" configuration.`,
@@ -67,7 +67,7 @@ export function validateRules(parseResult: ParseResult): ParseResult {
       isValid = false;
     }
 
-    // 4. Rule-Type Specific Validations
+    // Rule-Type Specific Validations
     if (isValid) {
       switch (rule.type) {
         case 'import-boundary': {

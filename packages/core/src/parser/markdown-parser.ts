@@ -83,7 +83,7 @@ export function parseMarkdownPolicy(markdown: string): ParseResult {
             continue;
           }
 
-          // 1. Check for key-value property: Type
+          // Check for key-value property: Type
           const typeMatch = line.match(/^type:\s*([a-zA-Z-]+)/i);
           if (typeMatch) {
             currentRule.type = typeMatch[1].trim().toLowerCase() as RuleType;
@@ -91,7 +91,7 @@ export function parseMarkdownPolicy(markdown: string): ParseResult {
             continue;
           }
 
-          // 2. Check for key-value property: Severity
+          // Check for key-value property: Severity
           const severityMatch = line.match(/^severity:\s*([a-zA-Z]+)/i);
           if (severityMatch) {
             currentRule.severity = severityMatch[1].trim().toLowerCase() as Severity;
@@ -99,7 +99,7 @@ export function parseMarkdownPolicy(markdown: string): ParseResult {
             continue;
           }
 
-          // 3. Check for Message section
+          // Check for Message section
           const messageMatch = line.match(/^message:\s*(.*)/i);
           if (messageMatch) {
             currentRule.message = messageMatch[1].trim();
@@ -108,7 +108,7 @@ export function parseMarkdownPolicy(markdown: string): ParseResult {
             continue;
           }
 
-          // 4. Update last label for potential list item properties
+          // Update last label for potential list item properties
           const lowerLine = line.toLowerCase();
           if (lowerLine.startsWith('from:')) {
             lastLabel = 'from';
