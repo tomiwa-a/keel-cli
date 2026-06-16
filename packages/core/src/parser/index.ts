@@ -5,6 +5,7 @@ import type { ParseResult } from './types';
 export * from './types';
 export * from './markdown-parser';
 export * from './validator';
+export * from './import-analyzer';
 
 /**
  * Parses a markdown policy file and validates the parsed rules.
