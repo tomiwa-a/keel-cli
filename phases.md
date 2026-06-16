@@ -71,11 +71,12 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 8: GitHub Reporter & PR Check Integration
-- [ ] **8.1 GitHub Status Check Reporter**: Connect with GitHub's Checks API to start check runs and report overall status (queued, in-progress, completed, failed).
-- [ ] **8.2 Markdown Review Comment Generator**: Write a generator that compiles the final Keel review result into a clean, readable Markdown layout with clear headers.
-- [ ] **8.3 Inline Code Annotations**: Implement line-level GitHub code annotations pointing developers directly to offending import statements.
-- [ ] **8.4 Single Comment Upsert Logic**: Add checks to identify if Keel has already commented on the PR, updating the existing comment instead of creating new comment threads.
-- [ ] **8.5 Webhook-to-Comment Integration Tests**: Perform integration tests verifying the full path from receiving a mock PR webhook to posting a status check and comment.
+- [x] **8.1 GitHub Status Check Reporter**: Connect with GitHub's Checks API to start check runs and report overall status (queued, in-progress, completed, failed).
+- [x] **8.2 Markdown Review Comment Generator**: Write a generator that compiles the final Keel review result into a clean, readable Markdown layout with clear headers.
+- [x] **8.3 Inline Code Annotations**: Implement line-level GitHub code annotations pointing developers directly to offending import statements.
+- [x] **8.4 Single Comment Upsert Logic**: Add checks to identify if Keel has already commented on the PR, updating the existing comment instead of creating new comment threads.
+- [x] **8.5 Webhook-to-Comment Integration Tests**: Perform integration tests verifying the full path from receiving a mock PR webhook to posting a status check and comment.
+
 
 ---
 

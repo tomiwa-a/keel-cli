@@ -7,3 +7,4 @@ export * from './git';
 export * from './webhook/signature';
 export * from './webhook/ingestion';
 export * from './webhook/github-client';
+export * from './webhook/github-reporter';

@@ -17,6 +17,9 @@ import {
   verifySignature,
   parsePullRequestWebhook,
   fetchPrChangedFiles,
+  createOrUpdateCheckRun,
+  generateReviewMarkdown,
+  upsertPrComment,
 } from '@keel/core';
 
 const program = new Command();
@@ -304,6 +307,23 @@ program
               });
             }
 
+            // Create check run on GitHub (if token is available)
+            let checkRunId: number | undefined;
+            if (token) {
+              try {
+                checkRunId = await createOrUpdateCheckRun({
+                  owner: metadata.owner,
+                  repo: metadata.repo,
+                  commitSha: metadata.commitSha,
+                  token,
+                  status: 'in_progress',
+                });
+                logger.info(`Created GitHub check run: ${checkRunId}`);
+              } catch (err) {
+                logger.warn(`Failed to initialize GitHub check run: ${err}`);
+              }
+            }
+
             logger.info(`Fetching changed files for PR #${metadata.number} using GitHub API...`);
             const changedFiles = await fetchPrChangedFiles(
               metadata.owner,
@@ -342,6 +362,46 @@ program
                 } else {
                   logger.info(`INFO: ${formatted}`);
                 }
+              }
+            }
+
+            // Finalize check run and upsert review comment on GitHub
+            if (token) {
+              const conclusion = violations.some((v) => v.severity === 'blocker')
+                ? 'failure'
+                : 'success';
+              try {
+                if (checkRunId) {
+                  await createOrUpdateCheckRun({
+                    owner: metadata.owner,
+                    repo: metadata.repo,
+                    commitSha: metadata.commitSha,
+                    token,
+                    status: 'completed',
+                    conclusion,
+                    violations,
+                    checkRunId,
+                  });
+                  logger.info(
+                    `Finalized GitHub check run: ${checkRunId} with conclusion: ${conclusion}`,
+                  );
+                }
+              } catch (err) {
+                logger.warn(`Failed to complete GitHub check run: ${err}`);
+              }
+
+              try {
+                const commentBody = generateReviewMarkdown(violations);
+                await upsertPrComment({
+                  owner: metadata.owner,
+                  repo: metadata.repo,
+                  prNumber: metadata.number,
+                  token,
+                  body: commentBody,
+                });
+                logger.info(`Upserted GitHub pull request review comment.`);
+              } catch (err) {
+                logger.warn(`Failed to upsert GitHub PR comment: ${err}`);
               }
             }
 
