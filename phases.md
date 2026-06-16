@@ -5,11 +5,11 @@ This document outlines the 10-phase roadmap for building Keel, a PR-scoped code 
 ---
 
 ## Phase 1: Project Initialization & Foundation (Bun-based)
-- [ ] **1.1 Directory Structure Setup**: Establish a monorepo setup using Bun workspaces to separate the CLI interface from the core rule-checking libraries.
-- [ ] **1.2 Environment & Tooling Configuration**: Initialize TypeScript configurations targetting the Bun runtime, along with ESLint (linter), Prettier (formatter), and `bun test` (testing framework).
-- [ ] **1.3 Basic CLI Interface**: Implement the initial command-line interface utilizing Bun shell utility features or a lightweight tool like `commander` supporting basic flags (`--version`, `--help`).
-- [ ] **1.4 Logging & Configuration Module**: Build a centralized utility using Bun-native console logging to handle structured stdout/stderr logging, error tracing, and loading of user configuration.
-- [ ] **1.5 CI/CD Bootstrap**: Configure a GitHub Actions workflow using `oven-sh/setup-bun` to run quality gates (linting, formatting, and `bun test`) automatically on commit.
+- [x] **1.1 Directory Structure Setup**: Establish a monorepo setup using Bun workspaces to separate the CLI interface from the core rule-checking libraries.
+- [x] **1.2 Environment & Tooling Configuration**: Initialize TypeScript configurations targetting the Bun runtime, along with ESLint (linter), Prettier (formatter), and `bun test` (testing framework).
+- [x] **1.3 Basic CLI Interface**: Implement the initial command-line interface utilizing Bun shell utility features or a lightweight tool like `commander` supporting basic flags (`--version`, `--help`).
+- [x] **1.4 Logging & Configuration Module**: Build a centralized utility using Bun-native console logging to handle structured stdout/stderr logging, error tracing, and loading of user configuration.
+- [x] **1.5 CI/CD Bootstrap**: Configure a GitHub Actions workflow using `oven-sh/setup-bun` to run quality gates (linting, formatting, and `bun test`) automatically on commit.
 
 
 ---
